@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>建筑证书批量查询</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-left">
+        <h1>建筑证书批量查询</h1>
+        <p class="subtitle">全国建筑市场监管公共服务平台</p>
+      </div>
+      <span id="status-badge" class="status-badge idle">就绪</span>
+    </header>
+
+    <main>
+      <!-- Settings Card -->
+      <section class="card settings-card">
+        <div class="settings-body">
+          <div class="field-group file-field">
+            <span class="field-label">数据文件</span>
+            <div class="file-row">
+              <input type="text" id="file-path" readonly placeholder="选择 Excel 文件，需含「身份证号」列">
+              <button id="btn-select-file" class="btn btn-secondary">选择文件</button>
+            </div>
+          </div>
+          <div class="field-group concurrency-field">
+            <span class="field-label">并发数</span>
+            <div class="concurrency-row">
+              <input type="number" id="concurrency" value="4" min="1">
+              <span class="field-hint">同时请求数，越大越快，过高可能限流</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Card -->
+      <section class="card stats-card">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-value accent" id="stat-total">0</span>
+            <span class="stat-label">总数</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-done">0</span>
+            <span class="stat-label">已查询</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value found" id="stat-found">0</span>
+            <span class="stat-label">有数据</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value muted" id="stat-notfound">0</span>
+            <span class="stat-label">无数据</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-speed">0</span>
+            <span class="stat-label">条/分钟</span>
+          </div>
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-bar"></div>
+          </div>
+          <span class="progress-text" id="progress-text">0%</span>
+        </div>
+
+        <div class="button-row">
+          <button id="btn-test" class="btn btn-outline">测试连接</button>
+          <button id="btn-export" class="btn btn-success" disabled>导出结果</button>
+          <div class="btn-fill"></div>
+          <button id="btn-start" class="btn btn-primary" disabled>开始查询</button>
+          <button id="btn-pause" class="btn btn-warning" disabled>暂停</button>
+          <button id="btn-stop" class="btn btn-danger" disabled>停止</button>
+        </div>
+      </section>
+
+      <!-- Log Card -->
+      <section class="card log-card">
+        <div class="log-header">
+          <span class="card-title">查询日志</span>
+          <button id="btn-clear-log" class="btn-link">清空</button>
+        </div>
+        <div class="log-content" id="log-content"></div>
+      </section>
+    </main>
+
+    <footer>
+      数据来源: 全国建筑市场监管公共服务平台 (jzsc.mohurd.gov.cn)
+    </footer>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
